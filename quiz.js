@@ -1,5 +1,5 @@
 // THE QUIZ. This is the only file you need to replace to make a new quiz.
-// See QUIZ_GUIDE.md for the format (you can hand that guide to an AI along with your questions).
+// See QUIZ_GUIDE.md for the format (you can hand that guide to an AI along with your questions). 
 window.QUIZ = {
   title: "Plagiarism Quest",
   created: "2026-11-29", // change this date whenever you publish a new quiz: it resets everyone's saved progress
