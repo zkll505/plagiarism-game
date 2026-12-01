@@ -1,6 +1,6 @@
 # How to Make a New Quiz
 
-The whole quiz lives in **one file: `quiz.js`**. To change the quiz, you replace that file. You don't need to touch anything else.
+The whole quiz lives in **one file: `quiz.js`**. To change the quiz, you replace that file. You don't need to touch anything else. 
 
 ---
 
