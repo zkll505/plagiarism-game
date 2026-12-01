@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plagiarism Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="viewport">
+    <div id="world"></div>
+  </div>
+
+  <header id="hud" hidden>
+    <div class="hud-left">
+      <strong id="hud-title"></strong>
+      <span id="hud-player"></span>
+      <span id="hud-progress"></span>
+    </div>
+    <div class="hud-right">
+      <button id="btn-results" class="btn">Results</button>
+    </div>
+  </header>
+
+  <section id="map" class="screen" hidden>
+    <div class="panel map-panel">
+      <h1>The Path</h1>
+      <p class="muted">Pick a glowing question. Finishing one opens the paths above it. Higher up = harder.</p>
+      <div id="map-board"></div>
+    </div>
+  </section>
+
+  <section id="start" class="screen">
+    <div class="panel">
+      <h1 id="start-title"></h1>
+      <p id="start-intro"></p>
+      <form id="start-form">
+        <label for="name">Your name</label>
+        <input id="name" autocomplete="name" maxlength="40" required>
+        <button class="btn big">Start</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="overlay" hidden>
+    <div id="scroll">
+      <div class="rod"></div>
+      <div class="paper-wrap"><div class="paper">
+        <div class="scroll-head">
+          <span id="q-node"></span><span id="q-count"></span>
+          <button id="btn-close" class="x" aria-label="Leave this question">✕</button>
+        </div>
+        <blockquote id="q-source" hidden></blockquote>
+        <p id="q-text"></p>
+        <p id="q-feedback" aria-live="polite"></p>
+      </div></div>
+      <div class="rod"></div>
+    </div>
+    <div id="cards"></div>
+    <div class="actions">
+      <button id="btn-check" class="btn big">Check</button>
+      <button id="btn-next" class="btn big" hidden>Next</button>
+    </div>
+  </section>
+
+  <section id="results" class="screen" hidden>
+    <div class="panel wide">
+      <h1>Results</h1>
+      <div class="grade-row">
+        <div id="r-letter" class="letter"></div>
+        <div>
+          <div id="r-name" class="r-name"></div>
+          <div id="r-score"></div>
+          <div id="r-meta" class="muted"></div>
+        </div>
+      </div>
+      <p id="r-status"></p>
+      <h2>By difficulty</h2>
+      <table id="r-tiers"></table>
+      <h2 id="r-review-h">Review: missed on the first try</h2>
+      <ol id="r-review"></ol>
+      <p id="r-outro" class="outro"></p>
+      <div class="actions">
+        <button id="btn-print" class="btn">Print / Save PDF</button>
+        <button id="btn-back" class="btn">Back to map</button>
+        <button id="btn-reset" class="btn danger">Reset progress</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" role="status"></div>
+  <div id="errors" hidden></div>
+
+  <script src="quiz.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
