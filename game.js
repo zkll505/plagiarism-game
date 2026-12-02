@@ -192,7 +192,7 @@
   function chooseNode(n) {
     if (walking) return;
     if (!E.isUnlocked(n, prog.done)) {
-      toast("Locked: finish a question below that connects to this one.");
+      toast(n.needsAll ? "Locked: finish every other question on the map first." : "Locked: finish a question below that connects to this one.");
       n.el.classList.remove("shake"); void n.el.offsetWidth; n.el.classList.add("shake");
       return;
     }

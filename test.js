@@ -12,6 +12,13 @@ assert.strictEqual(tree.nodes.reduce((s, n) => s + n.questions.length, 0), quest
 tree.nodes.forEach(n => assert(n.tier === 0 || n.parents.length, `${n.title} is unreachable`));
 tree.nodes.forEach(n => n.parents.forEach(p => assert(p.difficulty < n.difficulty, "parents are lower difficulty")));
 
+// the final challenge stays locked until every other map question is done
+const final = tree.tiers[tree.tiers.length - 1][0], others = tree.nodes.filter(n => n !== final && !n.needsAll);
+const done = {}; others.slice(1).forEach(n => done[n.id] = {});
+assert(!E.isUnlocked(final, done), "final locked while one path is unfinished");
+done[others[0].id] = {};
+assert(E.isUnlocked(final, done), "final unlocks when everything else is done");
+
 const right = q => q.type === "fill" ? [].concat(q.answer)[0].toUpperCase() + "." : q.answer;
 const wrong = q => q.type === "mc" ? q.options.find(o => o !== q.answer)
   : q.type === "multi" ? q.answer.slice(1).concat("nope") : q.type === "fill" ? "zzz"

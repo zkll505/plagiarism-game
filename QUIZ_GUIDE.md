@@ -147,6 +147,7 @@ window.QUIZ = {
 - Questions with the same `difficulty` and `topic` become one **question on the map** (the student answers them one after another). If a group has more questions than `questionsPerNode`, it is split into "Part 1", "Part 2", ….
 - All map questions with the same difficulty form one **row** on the map. Rows go from lowest difficulty (bottom) to highest (top).
 - Each map question is connected to the nearest ones in the row below and above. It unlocks when **any** question connected below it is finished. All difficulty-1 questions start unlocked.
+- The **top row** (highest difficulty) is the final challenge: it only unlocks once **every** other question on the map is finished, so students must complete all paths.
 - For a nice-looking branching path: use 3–6 difficulty levels, 1–3 topics per level, and about 3 questions per topic. Ending with a single "Final Challenge" topic at the top difficulty looks good.
 
 ### Grading (so you can explain it to students)

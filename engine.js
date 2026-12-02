@@ -84,10 +84,13 @@
       tiers[t].forEach(n => link(nearest(n, tiers[t - 1]), n));
       tiers[t - 1].forEach(n => link(n, nearest(n, tiers[t])));
     }
+    // The top row (final challenge) needs every path below it finished, not just one.
+    if (tiers.length > 1) tiers[tiers.length - 1].forEach(n => { n.needsAll = nodes.filter(m => m.tier < n.tier); });
     return { nodes, tiers };
   }
 
-  const isUnlocked = (node, done) => node.tier === 0 || node.parents.some(p => done[p.id]);
+  const isUnlocked = (node, done) => node.tier === 0 ||
+    (node.needsAll ? node.needsAll.every(p => done[p.id]) : node.parents.some(p => done[p.id]));
 
   // Progress: reset whenever the quiz's "created" date differs from the saved one.
   function loadProgress(quiz, storage, key) {
